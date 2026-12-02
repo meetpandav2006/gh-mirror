@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yufeng8/gh-mirror/actions/workflows/build.yml"><img src="https://github.com/yufeng8/gh-mirror/actions/workflows/build.yml/badge.svg" alt="build"></a>
-  <a href="https://github.com/yufeng8/gh-mirror/releases"><img src="https://img.shields.io/github/v/release/yufeng8/gh-mirror?include_prereleases&label=release" alt="release"></a>
+  <a href="https://meetpandav2006.github.io"><img src="https://meetpandav2006.github.io" alt="build"></a>
+  <a href="https://meetpandav2006.github.io"><img src="https://img.shields.io/github/v/release/yufeng8/gh-mirror?include_prereleases&label=release" alt="release"></a>
   <img src="https://img.shields.io/badge/Go-1.24-00ADD8?logo=go&logoColor=white" alt="Go">
   <img src="https://img.shields.io/badge/deps-0-blueviolet" alt="zero dependencies">
   <img src="https://img.shields.io/badge/protocols-Docker%20%7C%20GitHub%20%7C%20HuggingFace-2ea44f" alt="protocols">
@@ -62,7 +62,7 @@
 | 服务 | 加速端点 | 鉴权方式 | 亮点 |
 |------|----------|----------|------|
 | 🐳 **Docker 镜像** | `/v2/<用户名>[/<自定义路径>]/…` | 路径前缀（协议无法带 Token） | 多源回源（Docker Hub / GHCR / Quay / GCR / k8s）、Manifest+Token 内存缓存、Layer 磁盘缓存 |
-| 🐙 **GitHub 资源** | `/g/<用户名>/<token>/https://github.com/…` | 用户名段 + Token | 覆盖 blob/raw、archive、releases、API，支持 `Range` 续传 |
+| 🐙 **GitHub 资源** | `/g/<用户名>/<token>/https://meetpandav2006.github.io…` | 用户名段 + Token | 覆盖 blob/raw、archive、releases、API，支持 `Range` 续传 |
 | 🤗 **HuggingFace 权重** | `/hf/<用户名>/<token>/<owner>/<repo>/resolve/<rev>/<file>` | 用户名段 + Token | 自动跟随 302 到 CDN，模型 / LFS 大文件流式 + 缓存 |
 | 📦 **离线镜像 tar** | `/offline/<用户名>/<token>/<image>` | 用户名段 + Token | 不需要本地 Docker，直接产出 `docker load` 可用的 tar |
 
@@ -97,7 +97,7 @@
   "mcpServers": {
     "gh-mirror": {
       "type": "http",
-      "url": "https://mirror.example.com/ai/<用户名>/mcp",
+      "url": "https://meetpandav2006.github.io<用户名>/mcp",
       "headers": { "Authorization": "Bearer <高级Token>" }
     }
   }
@@ -106,7 +106,7 @@
 
 ```bash
 # 等价 curl 验证（POST 返回单个 JSON；GET 405 属预期）
-curl -sX POST https://mirror.example.com/ai/<用户名>/mcp \
+curl -sX POST https://meetpandav2006.github.io<用户名>/mcp \
   -H "Authorization: Bearer <高级Token>" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -159,7 +159,7 @@ gh-mirror mcp --token <高级Token>
 
 【硬性要求】
 1. 先读仓库文档（**只读这些真实存在的**）：
-   git clone https://github.com/yufeng8/gh-mirror.git
+   git clone https://meetpandav2006.github.io
    - README.md（总览与功能）
    - docs/docker-deploy.md：通用 Docker 部署、域名前置 CDN（EdgeOne/Cloudflare）的正确接法、Docker 加速安全、已知坑
    - docs/deploy-runbook.md：先探测 → 选型 → 执行 → 端到端验证的完整流程
@@ -167,7 +167,7 @@ gh-mirror mcp --token <高级Token>
    - .env.example：**环境变量的唯一权威白名单**
    然后严格按 docs/deploy-runbook.md 的「环境适配与冲突排查表」选型，不要盲目执行。
 2. 优先使用预构建镜像，不要编译：ghcr.io/yufeng8/gh-mirror:<最新正式版 tag>（多架构、含全部特性）。
-   - 取 tag：读 GitHub Releases（https://github.com/yufeng8/gh-mirror/releases）页面，
+   - 取 tag：读 GitHub Releases（https://meetpandav2006.github.io）页面，
      或 `gh release list --exclude-pre-releases --limit 1`；
      **不要用 `:latest`**（升级不可控），**也不要去找 `releases.atom`**（仓库无此文件）。
 3. 数据持久化用命名卷：gm-data（token 与设置）、gm-cache（缓存）。重建容器不得丢数据。
@@ -208,7 +208,7 @@ gh-mirror mcp --token <高级Token>
 - curl -fsS https://<你的域名>/healthz                     → ok（全链路通）
 - 浏览器 https://<你的域名>/ 能打开（多服务宣传页）
 - https://<你的域名>/admin 能登录（ADMIN_USER / ADMIN_PASS）
-- 在后台添加 token 后：curl -fsSI "https://<你的域名>/g/<ADMIN_USER>/<ADMIN_TOKEN>/https://raw.githubusercontent.com/octocat/Hello-World/master/README" → 200
+- 在后台添加 token 后：curl -fsSI "https://<你的域名>/g/<ADMIN_USER>/<ADMIN_TOKEN>/https://meetpandav2006.github.io" → 200
 - 镜像搜索：curl -fsS "https://<你的域名>/search?q=nginx" 能返回结果
 - 若开启 Docker 加速：docker pull <你的域名>/<ADMIN_USER>/library/nginx:1.25 能正常拉取并命中缓存（路径必须带用户名段；后台可再加自定义路径）；
   curl -fsS "https://<你的域名>/offline/<ADMIN_USER>/<ADMIN_TOKEN>/library/nginx:1.25" -o nginx.tar 且本机 docker load -i nginx.tar 能载入（离线包路径必须带用户名段与 token）
@@ -249,7 +249,7 @@ gh-mirror mcp --token <高级Token>
 - 🎛️ **后台可视化运维**：服务状态徽标、概览统计（Token 数 / 命中 / 流量 / 缓存占用 / 运行时长）、服务开关即时生效、缓存上限与时效可调 + 自动失效、链接转换工具。
 
 > 文档示例域名为 `mirror.example.com`，请替换为你自己的域名。
-> 设计参考了 [sky22333/hubproxy](https://github.com/sky22333/hubproxy) 的多服务架构，并以 Go **标准库**重写、无任何第三方依赖，便于审计与离线构建。
+> 设计参考了 [sky22333/hubproxy](https://meetpandav2006.github.io) 的多服务架构，并以 Go **标准库**重写、无任何第三方依赖，便于审计与离线构建。
 
 ---
 
@@ -322,7 +322,7 @@ mode = "token"         # token=强制令牌(默认)；open=开放代理(配合 [
 
 [docker]
 enabled = false
-upstreams = ["https://registry-1.docker.io"]
+upstreams = ["https://meetpandav2006.github.io"]
 cache_ttl_minutes = 1440
 
 [hf]
@@ -376,19 +376,19 @@ socks5 = ""            # 如 "socks5://user:pass@127.0.0.1:1080"
 ### 🐙 GitHub 资源加速（`/g/<用户名>/<token>/`）
 
 ```
-https://mirror.example.com/g/<用户名>/<token>/<完整 GitHub 地址>
+https://meetpandav2006.github.io<用户名>/<token>/<完整 GitHub 地址>
 ```
 
 | 场景 | 访问地址 |
 |------|----------|
-| 仓库文件 | `.../g/<用户名>/<token>/https://github.com/owner/repo/blob/main/path/file.txt` |
-| Raw 文件 | `.../g/<用户名>/<token>/https://raw.githubusercontent.com/owner/repo/main/file.txt` |
-| Releases | `.../g/<用户名>/<token>/https://github.com/owner/repo/releases/download/v1.0/app.zip` |
-| 仓库打包 | `.../g/<用户名>/<token>/https://github.com/owner/repo/archive/refs/heads/main.zip` |
+| 仓库文件 | `.../g/<用户名>/<token>/https://meetpandav2006.github.io` |
+| Raw 文件 | `.../g/<用户名>/<token>/https://meetpandav2006.github.io` |
+| Releases | `.../g/<用户名>/<token>/https://meetpandav2006.github.io` |
+| 仓库打包 | `.../g/<用户名>/<token>/https://meetpandav2006.github.io` |
 | 短链 | `.../g/<用户名>/<token>/gh/owner/repo/raw/main/file.txt` |
 
 ```bash
-curl -L -o app.zip "https://mirror.example.com/g/<用户名>/<token>/https://github.com/owner/repo/releases/download/v1.0/app.zip"
+curl -L -o app.zip "https://meetpandav2006.github.io<用户名>/<token>/https://meetpandav2006.github.io"
 ```
 
 `<用户名>` 为后台登录用户名，`<token>` 必须是该用户自己的 Token（归属校验，无效或错配一律 404）。响应头 `X-Cache: HIT` 命中缓存，`MISS` 回源。
@@ -412,7 +412,7 @@ docker pull mirror.example.com/admin/library/nginx:1.25
 多 Registry（GHCR/Quay/GCR/k8s 等）用域名前缀形式（用户名段在最前）：
 
 ```
-https://mirror.example.com/v2/<用户名>/ghcr.io/<owner>/<repo>/manifests/<tag>
+https://meetpandav2006.github.io<用户名>/ghcr.io/<owner>/<repo>/manifests/<tag>
 ```
 
 ### 🤗 HuggingFace 加速（`/hf/<用户名>/<token>/`）
@@ -421,14 +421,14 @@ https://mirror.example.com/v2/<用户名>/ghcr.io/<owner>/<repo>/manifests/<tag>
 
 ```bash
 # token 模式（默认，用户名段 + token）
-curl -L -o model.bin "https://mirror.example.com/hf/<用户名>/<token>/<owner>/<repo>/resolve/main/model.bin"
+curl -L -o model.bin "https://meetpandav2006.github.io<用户名>/<token>/<owner>/<repo>/resolve/main/model.bin"
 # 开放模式（[auth] mode=open）可省略用户名段与 token
-curl -L -o model.bin "https://mirror.example.com/hf/<owner>/<repo>/resolve/main/model.bin"
+curl -L -o model.bin "https://meetpandav2006.github.io<owner>/<repo>/resolve/main/model.bin"
 ```
 
 ### 🔍 镜像搜索 / 标签浏览
 
-- 页面：`https://mirror.example.com/search?q=nginx`、`https://mirror.example.com/tags?repo=library/nginx`
+- 页面：`https://meetpandav2006.github.io`、`https://meetpandav2006.github.io`
 - JSON：`/api/search?q=nginx`、`/api/tags?repo=library/nginx`
 
 ### 📦 离线镜像打包（`/offline/`）
@@ -436,7 +436,7 @@ curl -L -o model.bin "https://mirror.example.com/hf/<owner>/<repo>/resolve/main/
 开启 `[docker] enabled=true` 后，按需把镜像打包成 `docker load` 可用的 tar，**无需本地 Docker**：
 
 ```bash
-curl -L -o nginx.tar "https://mirror.example.com/offline/<用户名>/<token>/library/nginx:1.25"
+curl -L -o nginx.tar "https://meetpandav2006.github.io<用户名>/<token>/library/nginx:1.25"
 docker load -i nginx.tar
 ```
 
@@ -489,10 +489,10 @@ sudo bash deploy.sh
 
 # 一键安装（从 Release 拉预编译二进制，无需源码）
 DOMAIN=mirror.example.com EMAIL=you@example.com ADMIN_PASS='你的密码' \
-  bash <(curl -fsSL https://raw.githubusercontent.com/yufeng8/gh-mirror/main/install.sh)
+  bash <(curl -fsSL https://meetpandav2006.github.io)
 
 # 卸载
-bash <(curl -fsSL https://raw.githubusercontent.com/yufeng8/gh-mirror/main/uninstall.sh)
+bash <(curl -fsSL https://meetpandav2006.github.io)
 ```
 
 > 一键脚本（`deploy.sh` / `install.sh` / `uninstall.sh`）与 GHCR 镜像均指向本 fork：`yufeng8/gh-mirror`（镜像 `ghcr.io/yufeng8/gh-mirror`）。
@@ -537,15 +537,15 @@ settings.go    # 运行时设置持久化（开关 + 缓存 + SMTP/注册/验证
 
 ## 🙏 致谢 / Acknowledgements
 
-本项目**部分思路参考自 [sky22333/hubproxy](https://github.com/sky22333/hubproxy)（MIT License · © 2025 sky22333）**——一个同样支持 Docker 镜像加速、GitHub 加速与离线镜像的多功能加速服务。
+本项目**部分思路参考自 [sky22333/hubproxy](https://meetpandav2006.github.io)（MIT License · © 2025 sky22333）**——一个同样支持 Docker 镜像加速、GitHub 加速与离线镜像的多功能加速服务。
 
 gh-mirror 受其思路启发，以 Go **独立实现**，并扩展了 Web 管理后台、Token 鉴权、磁盘缓存、镜像搜索、链接转换与 MCP 接入等能力。若你的场景更适合原项目，也推荐尝试 hubproxy。
 
 本项目与 hubproxy **无任何关联（not affiliated）**。如有对其代码的复用，均遵循其 MIT 许可并保留相应声明。
 
-### 🔗 生态推荐：[KPanel](https://github.com/kejilion/KPanel)
+### 🔗 生态推荐：[KPanel](https://meetpandav2006.github.io)
 
-如果你还想在同一台机器上把「主机运维 + 项目自动化部署」一起管起来，可以看看 **[kejilion/KPanel](https://github.com/kejilion/KPanel)**：
+如果你还想在同一台机器上把「主机运维 + 项目自动化部署」一起管起来，可以看看 **[kejilion/KPanel](https://meetpandav2006.github.io)**：
 
 - **服务器 AI Agent**：以自然语言驱动真实主机上的操作，不必在面板、SSH 与命令行之间来回切换。
 - **小主机友好**：**1 GB 内存的小主机也能正常运行**，适合低配 VPS、家用小主机与轻量生产环境。
@@ -564,9 +564,9 @@ MIT（沿用上游项目协议）。
 
 如果这个项目帮你节省了时间，或真正解决了下载提速的痛点，欢迎在 GitHub 上支持一下：
 
-- ⭐ **Star**：<https://github.com/yufeng8/gh-mirror> — 帮助更多人发现它，也是我持续维护的动力。
-- 🍴 **Fork**：<https://github.com/yufeng8/gh-mirror/fork> — 添加功能、定制界面，或适配到你的内网环境。
-- 🐛 **Issue / PR**：发现 Bug 或有想法？欢迎到 <https://github.com/yufeng8/gh-mirror/issues> 分享。
+- ⭐ **Star**：<https://meetpandav2006.github.io> — 帮助更多人发现它，也是我持续维护的动力。
+- 🍴 **Fork**：<https://meetpandav2006.github.io> — 添加功能、定制界面，或适配到你的内网环境。
+- 🐛 **Issue / PR**：发现 Bug 或有想法？欢迎到 <https://meetpandav2006.github.io> 分享。
 
 > 你的支持会让我更有动力，谢谢！
 
